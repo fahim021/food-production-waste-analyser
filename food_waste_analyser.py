@@ -28,15 +28,18 @@ try:
         print("-" * 40)
 
         for row in reader:
-            # Read the product and quantities
+            # Read the product, quantities and cost per unit
             product = row["product"]
             produced_units = int(row["produced_units"])
             waste_units = int(row["waste_units"])
+            cost_per_unit = float(row["cost_per_unit"])
 
-            # Calculate good units
+            # Calculate good units and the cost of wasted units
             good_units = produced_units - waste_units
+            waste_cost = waste_units * cost_per_unit
 
             print(product, "- Good units:", good_units)
+            print(f"Waste cost: £{waste_cost:.2f}")
 
             if produced_units > 0:
                 waste_percentage = (waste_units / produced_units) * 100
